@@ -1,0 +1,36 @@
+server:
+  port: 8093
+
+spring:
+  application:
+    name: ecs-client-api
+  mvc:
+    log-request-details: false
+
+# Service Configuration
+services:
+  ecs-request-builder:
+    url: http://localhost:8888
+    connect-timeout: 10000
+    read-timeout: 30000
+
+# Logging
+logging:
+  level:
+    root: INFO
+    com.forms.ecs: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/ecs-client-api.log
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when-authorized
